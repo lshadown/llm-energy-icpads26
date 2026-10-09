@@ -1,0 +1,13 @@
+model,quant,threads,load_W,decode_tps,prefill_tps,mJ_per_decode
+Llama-3.2-1B-Instruct,Q4_K_M,2,15.74,57.36,137.14,243.99
+Llama-3.2-1B-Instruct,Q4_K_M,4,25.97,102.35,267.6,236.95
+Llama-3.2-1B-Instruct,Q4_K_M,6,29.78,114.5,364.83,250.12
+Llama-3.2-1B-Instruct,Q8_0,2,15.3,63.48,176.19,213.46
+Llama-3.2-1B-Instruct,Q8_0,4,23.91,74.26,326.06,287.51
+Llama-3.2-1B-Instruct,Q8_0,6,24.51,61.33,401.64,361.97
+Llama-3.2-3B-Instruct,Q4_K_M,2,15.29,24.71,53.59,564.37
+Llama-3.2-3B-Instruct,Q4_K_M,4,25.95,43.53,102.66,576.65
+Llama-3.2-3B-Instruct,Q4_K_M,6,31.55,47.8,143.97,640.22
+Qwen2.5-1.5B-Instruct,Q4_K_M,2,14.84,48.66,109.33,281.2
+Qwen2.5-1.5B-Instruct,Q4_K_M,4,25.17,83.34,210.05,291.41
+Qwen2.5-1.5B-Instruct,Q4_K_M,6,31.3,88.7,295.35,338.77

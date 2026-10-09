@@ -1,0 +1,12 @@
+diff --git a/tools/llama-bench/llama-bench.cpp b/tools/llama-bench/llama-bench.cpp
+index d97320968..055059f0a 100644
+--- a/tools/llama-bench/llama-bench.cpp
++++ b/tools/llama-bench/llama-bench.cpp
+@@ -1163,6 +1163,7 @@ struct cmd_params_instance {
+         mparams.use_mmap      = use_mmap;
+         mparams.use_direct_io = use_direct_io;
+         mparams.no_host       = no_host;
++        if (std::getenv("LLAMA_BENCH_NO_REPACK")) { mparams.use_extra_bufts = false; }
+ 
+         if (n_cpu_moe <= 0) {
+             if (tensor_buft_overrides.empty()) {

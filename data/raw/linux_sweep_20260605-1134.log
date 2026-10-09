@@ -1,0 +1,344 @@
+Sweep plan:
+  Configurations: 32
+  Runs: 3
+  Total: 96 (+ 3 warmups)
+  Warmup: tinyllama-q4.gguf
+  Socket cores (taskset): 0-30:2
+  Target socket (RAPL): S0
+  Idle baseline: 60.0s
+
+Results: /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_results_20260605-113458.jsonl
+Meta:    /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_meta_20260605-113458.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (60.0s, socket 0)...
+  Socket 0 pkg power: 71.63 W (4297.92 J / 60.00s)
+  Socket 0 ram power: 4.50 W (270.26 J / 60.00s)
+  Socket 0 total: 76.13 W
+  [diag] Socket 1: pkg=76.02W ram=4.27W (not used in E_inf calc)
+
+============================================================
+PHASE 2: Sweep run 1/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [WARMUP] load_pkg=102.36W dur=12.11s (discarded)
+[1/32] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=92.33W ram=5.50W dur=75.26s E_inf=1632.84J (pkg=1557.84J + ram=75.00J)
+[2/32] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.81W ram=5.08W dur=219.07s E_inf=4108.63J (pkg=3982.67J + ram=125.95J)
+[3/32] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=108.21W ram=6.19W dur=41.16s E_inf=1574.90J (pkg=1505.64J + ram=69.26J)
+[4/32] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=105.59W ram=5.50W dur=114.81s E_inf=4013.71J (pkg=3899.88J + ram=113.83J)
+[5/32] r1 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=136.13W ram=7.17W dur=25.01s E_inf=1679.64J (pkg=1613.01J + ram=66.64J)
+[6/32] r1 Llama-3.2-1B-Instruct Q8_0 t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=138.14W ram=6.14W dur=62.99s E_inf=4292.80J (pkg=4189.57J + ram=103.23J)
+[7/32] r1 Llama-3.2-1B-Instruct Q8_0 t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=168.91W ram=8.11W dur=17.96s E_inf=1812.23J (pkg=1747.45J + ram=64.79J)
+[8/32] r1 Llama-3.2-1B-Instruct Q8_0 t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=176.96W ram=6.93W dur=39.38s E_inf=4243.93J (pkg=4148.23J + ram=95.70J)
+[9/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.65W ram=5.33W dur=59.64s E_inf=1124.07J (pkg=1074.79J + ram=49.28J)
+[10/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=88.01W ram=5.01W dur=178.74s E_inf=3018.05J (pkg=2927.47J + ram=90.58J)
+[11/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=105.61W ram=5.84W dur=33.49s E_inf=1182.75J (pkg=1138.13J + ram=44.63J)
+[12/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.01W ram=5.21W dur=95.91s E_inf=3173.47J (pkg=3105.48J + ram=68.00J)
+[13/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=128.83W ram=6.59W dur=20.30s E_inf=1203.64J (pkg=1161.24J + ram=42.41J)
+[14/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=130.48W ram=5.99W dur=52.72s E_inf=3181.08J (pkg=3102.90J + ram=78.18J)
+[15/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=161.30W ram=7.28W dur=14.12s E_inf=1305.13J (pkg=1265.93J + ram=39.20J)
+[16/32] r1 Llama-3.2-1B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=173.03W ram=6.49W dur=32.35s E_inf=3344.32J (pkg=3280.01J + ram=64.31J)
+[17/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.65W ram=5.28W dur=156.29s E_inf=2938.57J (pkg=2816.54J + ram=122.03J)
+[18/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=88.27W ram=4.94W dur=468.14s E_inf=7993.82J (pkg=7790.30J + ram=203.52J)
+[19/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.33W ram=5.75W dur=85.52s E_inf=2903.58J (pkg=2796.69J + ram=106.88J)
+[20/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=102.85W ram=5.20W dur=243.39s E_inf=7766.82J (pkg=7598.27J + ram=168.56J)
+[21/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=130.64W ram=6.59W dur=50.04s E_inf=3057.14J (pkg=2952.56J + ram=104.58J)
+[22/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=131.86W ram=5.55W dur=131.63s E_inf=8066.01J (pkg=7928.95J + ram=137.06J)
+[23/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=165.37W ram=7.41W dur=34.44s E_inf=3328.54J (pkg=3228.48J + ram=100.06J)
+[24/32] r1 Llama-3.2-3B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=176.28W ram=6.44W dur=78.73s E_inf=8391.78J (pkg=8239.46J + ram=152.32J)
+[25/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.62W ram=5.29W dur=75.08s E_inf=1410.22J (pkg=1351.12J + ram=59.11J)
+[26/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=88.06W ram=4.94W dur=223.76s E_inf=3776.13J (pkg=3677.98J + ram=98.15J)
+[27/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.43W ram=5.82W dur=41.67s E_inf=1421.92J (pkg=1366.93J + ram=54.99J)
+[28/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=103.78W ram=5.27W dur=117.33s E_inf=3862.76J (pkg=3772.84J + ram=89.92J)
+[29/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=129.53W ram=6.66W dur=24.59s E_inf=1476.89J (pkg=1423.88J + ram=53.01J)
+[30/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=132.15W ram=5.82W dur=64.23s E_inf=3972.54J (pkg=3887.75J + ram=84.79J)
+[31/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=163.08W ram=7.47W dur=17.33s E_inf=1636.01J (pkg=1584.71J + ram=51.31J)
+[32/32] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=174.84W ram=6.49W dur=39.71s E_inf=4177.88J (pkg=4099.04J + ram=78.84J)
+
+============================================================
+PHASE 2: Sweep run 2/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [WARMUP] load_pkg=102.63W dur=11.93s (discarded)
+[1/32] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=92.26W ram=5.50W dur=75.30s E_inf=1628.43J (pkg=1553.57J + ram=74.86J)
+[2/32] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=91.80W ram=5.10W dur=218.60s E_inf=4540.39J (pkg=4410.07J + ram=130.32J)
+[3/32] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=108.75W ram=6.21W dur=41.56s E_inf=1613.74J (pkg=1542.92J + ram=70.82J)
+[4/32] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=107.19W ram=5.47W dur=115.29s E_inf=4211.52J (pkg=4099.94J + ram=111.58J)
+[5/32] r2 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=136.54W ram=7.18W dur=24.92s E_inf=1684.57J (pkg=1617.87J + ram=66.70J)
+[6/32] r2 Llama-3.2-1B-Instruct Q8_0 t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=138.00W ram=6.15W dur=63.24s E_inf=4301.89J (pkg=4197.48J + ram=104.41J)
+[7/32] r2 Llama-3.2-1B-Instruct Q8_0 t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=169.18W ram=8.16W dur=17.79s E_inf=1800.09J (pkg=1735.06J + ram=65.03J)
+[8/32] r2 Llama-3.2-1B-Instruct Q8_0 t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=177.20W ram=7.05W dur=39.76s E_inf=4298.91J (pkg=4197.81J + ram=101.10J)
+[9/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.22W ram=5.29W dur=59.04s E_inf=1085.54J (pkg=1038.85J + ram=46.69J)
+[10/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=87.21W ram=5.00W dur=177.67s E_inf=2857.20J (pkg=2769.58J + ram=87.62J)
+[11/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.05W ram=5.84W dur=32.68s E_inf=1103.20J (pkg=1059.48J + ram=43.72J)
+[12/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=102.90W ram=5.37W dur=93.83s E_inf=3015.65J (pkg=2934.18J + ram=81.47J)
+[13/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=127.56W ram=6.59W dur=19.97s E_inf=1158.69J (pkg=1116.93J + ram=41.75J)
+[14/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=129.64W ram=5.94W dur=52.34s E_inf=3111.79J (pkg=3036.65J + ram=75.14J)
+[15/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=161.82W ram=7.42W dur=13.80s E_inf=1284.61J (pkg=1244.39J + ram=40.23J)
+[16/32] r2 Llama-3.2-1B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=173.07W ram=6.70W dur=32.37s E_inf=3355.38J (pkg=3284.29J + ram=71.08J)
+[17/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.12W ram=5.27W dur=155.16s E_inf=2832.94J (pkg=2714.36J + ram=118.58J)
+[18/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=87.26W ram=4.89W dur=466.27s E_inf=7468.18J (pkg=7287.00J + ram=181.17J)
+[19/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.69W ram=5.80W dur=84.30s E_inf=2897.12J (pkg=2787.63J + ram=109.49J)
+[20/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=103.46W ram=5.25W dur=242.43s E_inf=7897.48J (pkg=7717.44J + ram=180.03J)
+[21/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=130.02W ram=6.59W dur=49.42s E_inf=2988.60J (pkg=2885.65J + ram=102.95J)
+[22/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=131.81W ram=5.74W dur=130.83s E_inf=8034.80J (pkg=7873.34J + ram=161.46J)
+[23/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=165.59W ram=7.44W dur=33.77s E_inf=3272.21J (pkg=3173.13J + ram=99.08J)
+[24/32] r2 Llama-3.2-3B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=176.42W ram=6.45W dur=77.78s E_inf=8302.42J (pkg=8151.24J + ram=151.18J)
+[25/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=88.82W ram=5.31W dur=74.14s E_inf=1334.74J (pkg=1274.75J + ram=59.99J)
+[26/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=87.41W ram=4.97W dur=222.68s E_inf=3618.31J (pkg=3515.62J + ram=102.69J)
+[27/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.64W ram=5.88W dur=40.69s E_inf=1399.34J (pkg=1343.24J + ram=56.10J)
+[28/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=102.91W ram=5.27W dur=116.32s E_inf=3728.53J (pkg=3639.06J + ram=89.47J)
+[29/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=129.46W ram=6.66W dur=24.10s E_inf=1445.98J (pkg=1393.92J + ram=52.06J)
+[30/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=131.71W ram=5.80W dur=63.61s E_inf=3903.99J (pkg=3821.66J + ram=82.33J)
+[31/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=163.43W ram=7.49W dur=16.96s E_inf=1607.87J (pkg=1557.27J + ram=50.60J)
+[32/32] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=175.35W ram=6.48W dur=39.30s E_inf=4154.27J (pkg=4076.42J + ram=77.84J)
+
+============================================================
+PHASE 2: Sweep run 3/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [WARMUP] load_pkg=102.71W dur=11.82s (discarded)
+[1/32] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=91.91W ram=5.50W dur=75.34s E_inf=1603.23J (pkg=1528.28J + ram=74.95J)
+[2/32] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.48W ram=5.05W dur=218.06s E_inf=4012.48J (pkg=3893.35J + ram=119.13J)
+[3/32] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=108.32W ram=6.19W dur=41.36s E_inf=1587.03J (pkg=1517.36J + ram=69.67J)
+[4/32] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=105.77W ram=5.48W dur=114.32s E_inf=4014.06J (pkg=3902.74J + ram=111.32J)
+[5/32] r3 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=136.46W ram=7.18W dur=24.87s E_inf=1678.66J (pkg=1612.12J + ram=66.54J)
+[6/32] r3 Llama-3.2-1B-Instruct Q8_0 t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=137.91W ram=6.13W dur=63.45s E_inf=4309.11J (pkg=4205.73J + ram=103.38J)
+[7/32] r3 Llama-3.2-1B-Instruct Q8_0 t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=169.29W ram=8.15W dur=17.77s E_inf=1800.70J (pkg=1735.97J + ram=64.73J)
+[8/32] r3 Llama-3.2-1B-Instruct Q8_0 t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=177.08W ram=7.03W dur=39.47s E_inf=4262.60J (pkg=4162.69J + ram=99.91J)
+[9/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.17W ram=5.30W dur=58.83s E_inf=1078.91J (pkg=1031.94J + ram=46.98J)
+[10/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=87.32W ram=5.01W dur=178.54s E_inf=2893.00J (pkg=2802.64J + ram=90.36J)
+[11/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=103.95W ram=5.87W dur=32.70s E_inf=1101.67J (pkg=1057.11J + ram=44.56J)
+[12/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=102.88W ram=5.39W dur=93.88s E_inf=3016.94J (pkg=2934.08J + ram=82.87J)
+[13/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=127.99W ram=6.62W dur=19.95s E_inf=1166.39J (pkg=1124.26J + ram=42.13J)
+[14/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=130.36W ram=5.95W dur=52.37s E_inf=3152.13J (pkg=3076.21J + ram=75.92J)
+[15/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=161.98W ram=7.44W dur=13.80s E_inf=1287.29J (pkg=1246.79J + ram=40.50J)
+[16/32] r3 Llama-3.2-1B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=173.37W ram=6.74W dur=31.98s E_inf=3325.51J (pkg=3253.94J + ram=71.57J)
+[17/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.10W ram=5.27W dur=155.29s E_inf=2831.70J (pkg=2713.06J + ram=118.65J)
+[18/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=87.71W ram=4.94W dur=467.82s E_inf=7727.64J (pkg=7525.90J + ram=201.74J)
+[19/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.63W ram=5.82W dur=84.32s E_inf=2894.36J (pkg=2783.08J + ram=111.28J)
+[20/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=103.43W ram=5.26W dur=241.69s E_inf=7868.10J (pkg=7686.28J + ram=181.81J)
+[21/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=129.97W ram=6.59W dur=49.52s E_inf=2992.43J (pkg=2889.33J + ram=103.10J)
+[22/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=131.96W ram=5.74W dur=130.72s E_inf=8048.78J (pkg=7886.83J + ram=161.96J)
+[23/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=165.52W ram=7.45W dur=33.79s E_inf=3271.85J (pkg=3172.45J + ram=99.40J)
+[24/32] r3 Llama-3.2-3B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=176.38W ram=6.44W dur=78.02s E_inf=8324.01J (pkg=8172.88J + ram=151.13J)
+[25/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=89.03W ram=5.32W dur=74.22s E_inf=1352.25J (pkg=1291.91J + ram=60.34J)
+[26/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=87.59W ram=4.96W dur=222.57s E_inf=3654.57J (pkg=3552.57J + ram=102.00J)
+[27/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=104.62W ram=5.88W dur=40.69s E_inf=1398.84J (pkg=1342.78J + ram=56.06J)
+[28/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=103.63W ram=5.29W dur=116.15s E_inf=3808.76J (pkg=3717.31J + ram=91.44J)
+[29/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=129.60W ram=6.66W dur=24.08s E_inf=1447.62J (pkg=1395.67J + ram=51.95J)
+[30/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=131.35W ram=5.80W dur=63.78s E_inf=3891.44J (pkg=3808.98J + ram=82.46J)
+[31/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=16 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=163.54W ram=7.49W dur=16.94s E_inf=1607.90J (pkg=1557.29J + ram=50.61J)
+[32/32] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=16 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=175.30W ram=6.47W dur=39.21s E_inf=4142.41J (pkg=4065.27J + ram=77.13J)
+
+============================================================
+PHASE 3: Final idle (drift check)
+============================================================
+  [+] Measuring idle baseline (60.0s, socket 0)...
+  Final pkg power: 70.18W (drift -2.02%)
+  Final ram power: 4.48W
+
+============================================================
+SUMMARY: OK=96 ERR=0 warmup=3
+Idle baseline S0 pkg: 71.63W
+Idle baseline S0 ram: 4.50W
+Results: /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_results_20260605-113458.jsonl
+Meta:    /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_meta_20260605-113458.json
+============================================================

@@ -1,0 +1,48 @@
+{
+  "_comment": "Ablation: Llama-3.2-1B Q4_K_M and Q8_0, repack on/off via LLAMA_BENCH_NO_REPACK",
+  "_version": "0.3.0",
+  "models_dir": "models",
+  "warmup": {
+    "_comment": "Discarded from analysis - first run after fresh start has cold cache, JIT, scheduler ramp-up effects",
+    "name": "TinyLlama-1.1B",
+    "quantization": "Q4_K_M",
+    "file": "tinyllama-q4.gguf",
+    "threads": 4,
+    "n_prompt": 512,
+    "n_gen": 64,
+    "reps": 2
+  },
+  "models": [
+    {
+      "name": "Llama-3.2-1B-Instruct",
+      "quantization": "Q8_0",
+      "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+    },
+    {
+      "name": "Llama-3.2-1B-Instruct",
+      "quantization": "Q4_K_M",
+      "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+    }
+  ],
+  "threads": [
+    2,
+    4,
+    6
+  ],
+  "n_prompt_list": [
+    512,
+    2048
+  ],
+  "n_gen_list": [
+    128
+  ],
+  "reps": 5,
+  "_estimated_runtime": "Per single run: 1 warmup (~10s) + 24 configs (~10 min) = ~10-11 min. For --runs 3: ~33 min + 2 idle baselines (60s each).",
+  "_methodology_notes": [
+    "Global idle baseline (60s) measured at start - eliminates per-config idle noise",
+    "Warmup config discarded from analysis (cold cache mitigation)",
+    "Run prep_mac.sh prep BEFORE this sweep, restore AFTER",
+    "Use --runs 3 for between-run variance estimation (recommended)",
+    "Use --final-idle for drift detection across long sweeps"
+  ]
+}

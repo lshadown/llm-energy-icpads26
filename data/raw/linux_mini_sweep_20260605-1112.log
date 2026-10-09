@@ -1,0 +1,47 @@
+Sweep plan:
+  Configurations: 4
+  Runs: 1
+  Total: 4 (+ 1 warmups)
+  Warmup: tinyllama-q4.gguf
+  Socket cores (taskset): 0-30:2
+  Target socket (RAPL): S0
+  Idle baseline: 60.0s
+
+Results: /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_results_20260605-111213.jsonl
+Meta:    /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_meta_20260605-111213.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (60.0s, socket 0)...
+  Socket 0 pkg power: 70.10 W (4206.37 J / 60.01s)
+  Socket 0 ram power: 4.43 W (265.75 J / 60.01s)
+  Socket 0 total: 74.53 W
+  [diag] Socket 1: pkg=76.16W ram=4.26W (not used in E_inf calc)
+
+============================================================
+PHASE 2: Sweep run 1/1
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [WARMUP] load_pkg=102.22W dur=11.86s (discarded)
+[1/4] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=91.52W ram=5.44W dur=75.87s E_inf=1702.25J (pkg=1625.23J + ram=77.03J)
+[2/4] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=88.74W ram=5.02W dur=217.96s E_inf=4189.62J (pkg=4061.76J + ram=127.85J)
+[3/4] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=108.08W ram=6.15W dur=41.48s E_inf=1647.01J (pkg=1575.51J + ram=71.50J)
+[4/4] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under perf (taskset 0-30:2, S0)...
+  [OK] pkg=105.81W ram=5.52W dur=114.94s E_inf=4228.93J (pkg=4103.88J + ram=125.05J)
+
+============================================================
+SUMMARY: OK=4 ERR=0 warmup=1
+Idle baseline S0 pkg: 70.10W
+Idle baseline S0 ram: 4.43W
+Results: /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_results_20260605-111213.jsonl
+Meta:    /home/science/mgruzewski/research/llm-energy-icpads26/data/raw/linux_meta_20260605-111213.json
+============================================================

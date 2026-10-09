@@ -1,0 +1,62 @@
+{
+    "_comment": "BPI-F3 K1 reduced sweep - tailored to K1 perf (~6 t/s decode for 1B Q4)",
+    "_rationale": "Full Mac/Linux matrix would take 24+ hours on K1. Reduced: focus on P3 (Q4 vs Q8) plus thread scaling 4/8.",
+    "_version": "0.1.0",
+    
+    "models_dir": "models",
+    
+    "warmup": {
+      "_comment": "Discarded - cold cache effects",
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 256,
+      "n_gen": 32,
+      "reps": 1
+    },
+    
+    "_model_rationale": "Skip 3B (too slow on K1, ~30min+ per config). Focus on 1B + TinyLlama + Qwen.",
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    
+    "_thread_rationale": "K1 has 8 cores total. Test 4, 8 (skip 2 to save time; skip 16 - no HT).",
+    "threads": [4, 8],
+    
+    "_prompt_rationale": "Single prompt size to halve total time. 512 is standard.",
+    "n_prompt_list": [512],
+    "n_gen_list": [128],
+    
+    "reps": 3,
+    
+    "_estimated_runtime_per_config": "1B Q4 t=4: ~3min, t=8: ~2min. 1B Q8: ~4-5min. Qwen: ~3-4min. Average: ~3.5 min",
+    "_estimated_runtime_total": "8 configs x ~3.5 min avg + 60s idle = ~30 min for 1 run. 3 runs = ~1.5h total.",
+    
+    "_methodology_notes": [
+      "Backend: Shelly Plug S MTR Gen3 (AC wall-side, 1Hz polling)",
+      "No socket isolation (K1 is single chip)",
+      "Includes PSU/board overhead in baseline subtraction",
+      "RVV 1.0 + zvfh enabled (-march=rv64gcv_zfh_zvfh from cmake configure)",
+      "Same llama.cpp commit 63248fc3e as Mac and Linux"
+    ]
+  }

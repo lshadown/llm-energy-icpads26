@@ -1,0 +1,39 @@
+{
+    "_comment": "BPI-F3 gap-fill sweep - fills missing P3 cell Llama-1B Q8_0 t=2 p=2048",
+    "_rationale": "Original Tier 1+2 sweep had 7 timeouts (1800s) on slowest configs. After timeout fix (1800→3600s), this sweep targets ONLY the critical P3 gap: Llama-3.2-1B Q8 vs Q4 comparison at t=2 p=2048. Estimated 2200s per run × 3 runs ≈ 1h50min total.",
+    "_version": "0.1.0-gap-fill",
+    "_estimated_runtime": "1 config × 3 runs × ~2200s + warmup + 2× idle ≈ 1h55min",
+    "_prerequisites": [
+      "run_bpi.py must have timeout: float = 3600 (linia 281)",
+      "Models directory has Llama-3.2-1B-Instruct-Q8_0.gguf"
+    ],
+  
+    "models_dir": "models",
+  
+    "warmup": {
+      "_comment": "Quick warmup with same model to load cache",
+      "name": "Llama-3.2-1B-Instruct",
+      "quantization": "Q8_0",
+      "file": "Llama-3.2-1B-Instruct-Q8_0.gguf",
+      "threads": 2,
+      "n_prompt": 256,
+      "n_gen": 32,
+      "reps": 1
+    },
+  
+    "models": [
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      }
+    ],
+  
+    "threads": [2],
+    "n_prompt_list": [2048],
+    "n_gen_list": [128],
+    "reps": 3,
+  
+    "_total_configs": "1 model × 1 thread × 1 prompt = 1 config × 3 runs = 3 measurements",
+    "_after_this_sweep": "All 6 (t,p) cells of P3 (Llama-1B Q4 vs Q8) will have 3 OK runs each. Headline finding complete."
+  }

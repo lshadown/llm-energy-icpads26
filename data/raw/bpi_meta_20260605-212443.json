@@ -1,0 +1,120 @@
+{
+  "ts_tag": "20260605-212443",
+  "config_path": "configs/bpi_smoke.json",
+  "sweep_config": {
+    "_comment": "BPI-F3 K1 smoke test - 1 config, ~2-3 min runtime",
+    "_version": "0.1.0",
+    "models_dir": "models",
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      }
+    ],
+    "threads": [
+      4
+    ],
+    "n_prompt_list": [
+      128
+    ],
+    "n_gen_list": [
+      32
+    ],
+    "reps": 2,
+    "_estimated_runtime": "1 config x ~2min + 60s idle baseline = ~3 min total"
+  },
+  "args": {
+    "config": "configs/bpi_smoke.json",
+    "backend": "mock",
+    "shelly_ip": null,
+    "shelly_port": 80,
+    "llama_bench": "/home/mateusz/Documents/llm-energy-icpads26/llama.cpp/build/bin/llama-bench",
+    "output_dir": "/home/mateusz/Documents/llm-energy-icpads26/data/raw",
+    "dry_run": false,
+    "limit": null,
+    "runs": 1,
+    "idle_duration_s": 10.0,
+    "final_idle": false,
+    "mock_idle_W": 4.5,
+    "mock_load_W": 8.5
+  },
+  "idle_initial": {
+    "duration_s": 10.000174045562744,
+    "mean_power_W": 4.518494905662948,
+    "median_power_W": 4.524105169105293,
+    "min_power_W": 4.317923172373643,
+    "max_power_W": 4.697549363592277,
+    "stddev_power_W": 0.11704304132001836,
+    "n_samples": 10,
+    "energy_J": 45.18573548061809,
+    "samples": [
+      {
+        "t": 1780687483.58051,
+        "p": 4.586628092095016,
+        "v": 230.0,
+        "i": 0.019941861269978333
+      },
+      {
+        "t": 1780687484.58051,
+        "p": 4.530618123512189,
+        "v": 230.0,
+        "i": 0.019698339667444303
+      },
+      {
+        "t": 1780687485.58051,
+        "p": 4.317923172373643,
+        "v": 230.0,
+        "i": 0.018773579010320188
+      },
+      {
+        "t": 1780687486.58051,
+        "p": 4.51533728022457,
+        "v": 230.0,
+        "i": 0.019631901218367696
+      },
+      {
+        "t": 1780687487.58051,
+        "p": 4.405676968651447,
+        "v": 230.0,
+        "i": 0.01915511725500629
+      },
+      {
+        "t": 1780687488.58051,
+        "p": 4.697549363592277,
+        "v": 230.0,
+        "i": 0.02042412766779251
+      },
+      {
+        "t": 1780687489.58051,
+        "p": 4.590425687759249,
+        "v": 230.0,
+        "i": 0.019958372555474998
+      },
+      {
+        "t": 1780687490.58051,
+        "p": 4.5175922146983964,
+        "v": 230.0,
+        "i": 0.019641705281297377
+      },
+      {
+        "t": 1780687491.58051,
+        "p": 4.630353496580952,
+        "v": 230.0,
+        "i": 0.020131971724265008
+      },
+      {
+        "t": 1780687492.58051,
+        "p": 4.392844657141737,
+        "v": 230.0,
+        "i": 0.01909932459626842
+      }
+    ],
+    "timestamp_iso": "2026-06-05T19:24:53.582773+00:00",
+    "target_duration_s": 10.0,
+    "wall_duration_s": 10.000144243240356
+  },
+  "idle_final": null,
+  "platform": "bpi_f3_k1",
+  "backend": "mock"
+}

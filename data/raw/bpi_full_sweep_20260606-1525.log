@@ -1,0 +1,127 @@
+Shelly connected: shellyplugsg3-d885ac166508 (fw ?, model S3PL-00112EU)
+Sweep plan:
+  Configurations: 8
+  Runs: 3
+  Total: 24 (+ 3 warmups)
+  Warmup: tinyllama-q4.gguf
+  Backend: shelly
+  Idle baseline: 60.0s
+
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-152540.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-152540.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (60.0s)...
+  Mean power: 4.43 W
+  Median:     4.40 W
+  Std:        0.09 W
+  Samples:    57
+  Energy:     264.53 J (59.67s)
+
+============================================================
+PHASE 2: Sweep run 1/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.26W dur=40.55s (discarded)
+[1/8] r1 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.57W dur=201.02s E_total=1521.21J E_inf=629.84J
+[2/8] r1 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.30W dur=118.21s E_total=1219.14J E_inf=693.06J
+[3/8] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.69W dur=217.84s E_total=1673.26J E_inf=708.42J
+[4/8] r1 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.26W dur=129.43s E_total=1329.96J E_inf=754.21J
+[5/8] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.86W dur=352.92s E_total=2775.34J E_inf=1209.88J
+[6/8] r1 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.33W dur=219.94s E_total=2277.78J E_inf=1297.35J
+[7/8] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.70W dur=279.79s E_total=2154.90J E_inf=913.43J
+[8/8] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.50W dur=166.77s E_total=1752.66J E_inf=1011.65J
+
+============================================================
+PHASE 2: Sweep run 2/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.43W dur=41.55s (discarded)
+[1/8] r2 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.63W dur=198.70s E_total=1516.51J E_inf=635.70J
+[2/8] r2 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.36W dur=118.30s E_total=1228.04J E_inf=701.60J
+[3/8] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.67W dur=219.04s E_total=1678.43J E_inf=708.37J
+[4/8] r2 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.28W dur=130.47s E_total=1343.98J E_inf=762.45J
+[5/8] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.93W dur=349.71s E_total=2773.75J E_inf=1223.33J
+[6/8] r2 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.20W dur=229.58s E_total=2345.94J E_inf=1323.18J
+[7/8] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.70W dur=278.82s E_total=2147.68J E_inf=911.90J
+[8/8] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.49W dur=167.18s E_total=1755.23J E_inf=1011.95J
+
+============================================================
+PHASE 2: Sweep run 3/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.52W dur=41.65s (discarded)
+[1/8] r3 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.64W dur=200.55s E_total=1531.76J E_inf=642.55J
+[2/8] r3 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.35W dur=118.66s E_total=1229.99J E_inf=701.79J
+[3/8] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.68W dur=217.69s E_total=1671.21J E_inf=707.58J
+[4/8] r3 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.22W dur=132.35s E_total=1354.17J E_inf=766.34J
+[5/8] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.87W dur=353.24s E_total=2782.03J E_inf=1215.59J
+[6/8] r3 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.37W dur=218.45s E_total=2269.35J E_inf=1296.32J
+[7/8] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.78W dur=274.27s E_total=2131.89J E_inf=918.37J
+[8/8] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.48W dur=167.30s E_total=1757.15J E_inf=1012.26J
+
+============================================================
+PHASE 3: Final idle (drift check)
+============================================================
+  [+] Measuring idle baseline (60.0s)...
+  Final power: 4.57W (drift +3.01%)
+
+============================================================
+SUMMARY: OK=24 ERR=0 warmup=3
+Idle baseline: 4.43W
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-152540.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-152540.json
+============================================================

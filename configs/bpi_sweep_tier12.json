@@ -1,0 +1,53 @@
+{
+    "_comment": "BPI-F3 K1 Tier 1+2 sweep - full 24-config matrix for Mac/Linux symmetry",
+    "_rationale": "Original sweep covered (t=4,8 x p=512) = 8 configs. This config does ALL 24 (4 models x 3 threads x 2 prompts). 8 of those duplicate original sweep, giving us drift cross-validation as bonus. 16 are NEW (Tier 1: t=4,8 p=2048; Tier 2: t=2 both prompts).",
+    "_version": "0.2.0-tier12-overnight",
+    "_estimated_runtime": "24 configs x ~9 min avg x 3 runs + warmups + idle baselines ≈ 12-13h",
+    "_safety_note": "BEFORE RUNNING: backup data/raw/bpi_results_20260606-152540.jsonl{,.BAK}",
+  
+    "models_dir": "models",
+  
+    "warmup": {
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 256,
+      "n_gen": 32,
+      "reps": 1
+    },
+  
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+  
+    "threads": [2, 4, 8],
+  
+    "n_prompt_list": [512, 2048],
+    "n_gen_list": [128],
+  
+    "reps": 3,
+  
+    "_total_configs": "4 models x 3 threads x 2 prompts = 24 configs total. 16 NEW (vs original 8). Duplicate 8 = drift cross-validation bonus.",
+    
+    "_post_sweep_merge": "After sweep: cat data/raw/bpi_results_20260606-152540.jsonl data/raw/bpi_results_<NEW>.jsonl > data/raw/bpi_results_combined.jsonl"
+  }

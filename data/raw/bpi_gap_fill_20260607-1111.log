@@ -1,0 +1,64 @@
+Shelly connected: shellyplugsg3-d885ac166508 (fw ?, model S3PL-00112EU)
+Sweep plan:
+  Configurations: 1
+  Runs: 3
+  Total: 3 (+ 3 warmups)
+  Warmup: Llama-3.2-1B-Instruct-Q8_0.gguf
+  Backend: shelly
+  Idle baseline: 60.0s
+
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260607-111127.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260607-111127.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (60.0s)...
+  Mean power: 4.44 W
+  Median:     4.40 W
+  Std:        0.07 W
+  Samples:    57
+  Energy:     264.65 J (59.66s)
+
+============================================================
+PHASE 2: Sweep run 1/3
+============================================================
+[warmup] Llama-3.2-1B-Instruct Q8_0 t=2
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=6.25W dur=131.13s (discarded)
+[1/1] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.40W dur=1967.91s E_total=12596.56J E_inf=3868.46J
+
+============================================================
+PHASE 2: Sweep run 2/3
+============================================================
+[warmup] Llama-3.2-1B-Instruct Q8_0 t=2
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=6.29W dur=125.58s (discarded)
+[1/1] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.38W dur=1960.42s E_total=12499.28J E_inf=3804.80J
+
+============================================================
+PHASE 2: Sweep run 3/3
+============================================================
+[warmup] Llama-3.2-1B-Instruct Q8_0 t=2
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=6.27W dur=131.06s (discarded)
+[1/1] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.33W dur=1963.88s E_total=12425.13J E_inf=3714.65J
+
+============================================================
+PHASE 3: Final idle (drift check)
+============================================================
+  [+] Measuring idle baseline (60.0s)...
+  Final power: 4.45W (drift +0.40%)
+
+============================================================
+SUMMARY: OK=3 ERR=0 warmup=3
+Idle baseline: 4.44W
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260607-111127.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260607-111127.json
+============================================================

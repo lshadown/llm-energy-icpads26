@@ -1,0 +1,59 @@
+{
+    "_comment": "serdelek (Xeon Gold 6326) sweep config. Single-socket pinning via taskset to socket 0 physical cores (no HT).",
+    "_version": "0.1.0",
+    
+    "models_dir": "models",
+    
+    "warmup": {
+      "_comment": "Discarded - first run after fresh start has cold cache",
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 512,
+      "n_gen": 64,
+      "reps": 2
+    },
+    
+    "models": [
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Llama-3.2-3B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    
+    "_thread_rationale": "t=2,4 for Mac comparison. t=8,16 for Xeon scaling (16 physical P-cores per socket).",
+    "threads": [2, 4, 8, 16],
+    
+    "n_prompt_list": [512, 2048],
+    "n_gen_list": [128],
+    
+    "reps": 5,
+    
+    "_estimated_runtime": "Per single run: 1 warmup (~10s) + 32 configs x ~30-90s avg = ~25-45 min. For --runs 3: ~75-135 min + 2 idle baselines.",
+    
+    "_methodology_notes": [
+      "Default --socket-cores '0-30:2' = socket 0 physical cores only (cpu 0,2,4,...,30), no HT",
+      "DRAM energy reported separately (Xeon Gold supports per-socket DRAM RAPL)",
+      "Idle baseline measured once at start via 'perf stat -- sleep 60'",
+      "Use --runs 3 for between-run variance estimation",
+      "Use --final-idle for drift detection across long sweeps",
+      "Quiet system recommended: no other users active during sweep"
+    ]
+  }

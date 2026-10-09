@@ -1,0 +1,63 @@
+{
+  "ts_tag": "20260605-105154",
+  "config_path": "configs/linux_smoke.json",
+  "sweep_config": {
+    "_comment": "Minimal smoke test - 1 model, 1 thread count, 1 prompt. Verify pipeline before full sweep.",
+    "_version": "0.1.0",
+    "models_dir": "models",
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      }
+    ],
+    "threads": [
+      4
+    ],
+    "n_prompt_list": [
+      512
+    ],
+    "n_gen_list": [
+      128
+    ],
+    "reps": 3,
+    "_estimated_runtime": "1 config x ~30s + 60s idle = ~90s total"
+  },
+  "args": {
+    "config": "configs/linux_smoke.json",
+    "llama_bench": "/home/science/mgruzewski/research/llm-energy-icpads26/llama.cpp/build/bin/llama-bench",
+    "output_dir": "/home/science/mgruzewski/research/llm-energy-icpads26/data/raw",
+    "socket_cores": "0-30:2",
+    "target_socket": 0,
+    "dry_run": false,
+    "limit": null,
+    "runs": 1,
+    "idle_duration_s": 60.0,
+    "final_idle": false
+  },
+  "idle_initial": {
+    "timestamp_iso": "2026-06-05T08:52:54.930748+00:00",
+    "target_socket": 0,
+    "duration_s": 60.005933577,
+    "energy_pkg_J": 0,
+    "energy_ram_J": 266.94,
+    "energy_total_J": 266.94,
+    "power_pkg_W": 0.0,
+    "power_ram_W": 4.448560068771547,
+    "power_total_W": 4.448560068771547,
+    "all_sockets": {
+      "0": {
+        "energy_ram_J": 266.94
+      },
+      "1": {
+        "energy_ram_J": 253.38
+      }
+    },
+    "raw_output": "\n\n Performance counter stats for 'system wide':\n\nS0        1           4\u202f205,07 Joules power/energy-pkg/                                           \nS0        1             266,94 Joules power/energy-ram/                                           \nS1        1           4\u202f554,54 Joules power/energy-pkg/                                           \nS1        1             253,38 Joules power/energy-ram/                                           \n\n      60,005933577 seconds time elapsed\n\n"
+  },
+  "idle_final": null,
+  "platform": "linux_serdelek",
+  "socket_cores": "0-30:2",
+  "target_socket": 0
+}

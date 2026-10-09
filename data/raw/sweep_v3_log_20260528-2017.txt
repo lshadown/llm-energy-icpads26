@@ -1,0 +1,344 @@
+Sweep plan:
+  Configurations: 24
+  Runs: 3
+  Total: 72 (+ 3 warmups)
+  Warmup: tinyllama-q4.gguf
+  Idle baseline duration: 60.0s
+
+Results: /Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/data/raw/mac_results_20260528-201705.jsonl
+Meta:    /Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/data/raw/mac_meta_20260528-201705.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Starting powermetrics for idle -> idle_initial_20260528-201705.txt
+  [+] Powermetrics warmup (5.0s)...
+  [+] Idle window (60.0s)...
+  CPU idle: mean=185mW p50=29mW min=8mW max=1629mW n=115
+
+============================================================
+PHASE 2: Sweep run 1/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Starting powermetrics -> energy_20260528-201705_r1_warmup.txt
+  [+] Running llama-bench...
+  [WARMUP] load=20387mW dur=7.72s (discarded)
+[1/24] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_001.txt
+  [+] Running llama-bench...
+  [OK] load=13469mW dur=25.19s E_inf=334.65J
+[2/24] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_002.txt
+  [+] Running llama-bench...
+  [OK] load=13877mW dur=91.14s E_inf=1247.98J
+[3/24] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_003.txt
+  [+] Running llama-bench...
+  [OK] load=22986mW dur=16.24s E_inf=370.34J
+[4/24] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_004.txt
+  [+] Running llama-bench...
+  [OK] load=24523mW dur=51.42s E_inf=1251.51J
+[5/24] r1 Llama-3.2-1B-Instruct Q8_0 t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_005.txt
+  [+] Running llama-bench...
+  [OK] load=25133mW dur=14.21s E_inf=354.52J
+[6/24] r1 Llama-3.2-1B-Instruct Q8_0 t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_006.txt
+  [+] Running llama-bench...
+  [OK] load=25805mW dur=43.79s E_inf=1121.80J
+[7/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_007.txt
+  [+] Running llama-bench...
+  [OK] load=15689mW dur=30.89s E_inf=478.86J
+[8/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_008.txt
+  [+] Running llama-bench...
+  [OK] load=13994mW dur=112.13s E_inf=1548.41J
+[9/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_009.txt
+  [+] Running llama-bench...
+  [OK] load=26063mW dur=16.82s E_inf=435.30J
+[10/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_010.txt
+  [+] Running llama-bench...
+  [OK] load=25431mW dur=59.26s E_inf=1496.20J
+[11/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_011.txt
+  [+] Running llama-bench...
+  [OK] load=28642mW dur=13.28s E_inf=377.85J
+[12/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_012.txt
+  [+] Running llama-bench...
+  [OK] load=29795mW dur=44.30s E_inf=1311.71J
+[13/24] r1 Llama-3.2-3B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_013.txt
+  [+] Running llama-bench...
+  [OK] load=15041mW dur=80.42s E_inf=1194.62J
+[14/24] r1 Llama-3.2-3B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_014.txt
+  [+] Running llama-bench...
+  [OK] load=15605mW dur=278.02s E_inf=4287.01J
+[15/24] r1 Llama-3.2-3B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_015.txt
+  [+] Running llama-bench...
+  [OK] load=26448mW dur=43.70s E_inf=1147.73J
+[16/24] r1 Llama-3.2-3B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_016.txt
+  [+] Running llama-bench...
+  [OK] load=27434mW dur=144.95s E_inf=3949.68J
+[17/24] r1 Llama-3.2-3B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_017.txt
+  [+] Running llama-bench...
+  [OK] load=32303mW dur=33.55s E_inf=1077.66J
+[18/24] r1 Llama-3.2-3B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_018.txt
+  [+] Running llama-bench...
+  [OK] load=33048mW dur=106.76s E_inf=3508.39J
+[19/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_019.txt
+  [+] Running llama-bench...
+  [OK] load=15386mW dur=39.48s E_inf=600.11J
+[20/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_020.txt
+  [+] Running llama-bench...
+  [OK] load=14480mW dur=136.45s E_inf=1950.48J
+[21/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_021.txt
+  [+] Running llama-bench...
+  [OK] load=27080mW dur=21.74s E_inf=584.67J
+[22/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_022.txt
+  [+] Running llama-bench...
+  [OK] load=26115mW dur=72.52s E_inf=1880.53J
+[23/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_023.txt
+  [+] Running llama-bench...
+  [OK] load=32482mW dur=16.81s E_inf=543.05J
+[24/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r1_024.txt
+  [+] Running llama-bench...
+  [OK] load=31737mW dur=52.92s E_inf=1669.79J
+
+============================================================
+PHASE 2: Sweep run 2/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Starting powermetrics -> energy_20260528-201705_r2_warmup.txt
+  [+] Running llama-bench...
+  [WARMUP] load=20452mW dur=7.22s (discarded)
+[1/24] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_001.txt
+  [+] Running llama-bench...
+  [OK] load=14634mW dur=24.59s E_inf=355.32J
+[2/24] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_002.txt
+  [+] Running llama-bench...
+  [OK] load=14078mW dur=90.10s E_inf=1251.85J
+[3/24] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_003.txt
+  [+] Running llama-bench...
+  [OK] load=23136mW dur=16.27s E_inf=373.41J
+[4/24] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_004.txt
+  [+] Running llama-bench...
+  [OK] load=23498mW dur=51.70s E_inf=1205.28J
+[5/24] r2 Llama-3.2-1B-Instruct Q8_0 t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_005.txt
+  [+] Running llama-bench...
+  [OK] load=25717mW dur=14.18s E_inf=362.06J
+[6/24] r2 Llama-3.2-1B-Instruct Q8_0 t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_006.txt
+  [+] Running llama-bench...
+  [OK] load=25963mW dur=41.31s E_inf=1064.87J
+[7/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_007.txt
+  [+] Running llama-bench...
+  [OK] load=15190mW dur=30.52s E_inf=457.90J
+[8/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_008.txt
+  [+] Running llama-bench...
+  [OK] load=14208mW dur=110.56s E_inf=1550.35J
+[9/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_009.txt
+  [+] Running llama-bench...
+  [OK] load=25946mW dur=16.71s E_inf=430.50J
+[10/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_010.txt
+  [+] Running llama-bench...
+  [OK] load=24956mW dur=59.10s E_inf=1464.00J
+[11/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_011.txt
+  [+] Running llama-bench...
+  [OK] load=31595mW dur=13.17s E_inf=413.57J
+[12/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_012.txt
+  [+] Running llama-bench...
+  [OK] load=30476mW dur=44.07s E_inf=1334.81J
+[13/24] r2 Llama-3.2-3B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_013.txt
+  [+] Running llama-bench...
+  [OK] load=15211mW dur=78.98s E_inf=1186.69J
+[14/24] r2 Llama-3.2-3B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_014.txt
+  [+] Running llama-bench...
+  [OK] load=14925mW dur=276.53s E_inf=4076.12J
+[15/24] r2 Llama-3.2-3B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_015.txt
+  [+] Running llama-bench...
+  [OK] load=25793mW dur=43.35s E_inf=1110.03J
+[16/24] r2 Llama-3.2-3B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_016.txt
+  [+] Running llama-bench...
+  [OK] load=26854mW dur=144.73s E_inf=3859.78J
+[17/24] r2 Llama-3.2-3B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_017.txt
+  [+] Running llama-bench...
+  [OK] load=32007mW dur=33.43s E_inf=1063.66J
+[18/24] r2 Llama-3.2-3B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_018.txt
+  [+] Running llama-bench...
+  [OK] load=32686mW dur=105.98s E_inf=3444.50J
+[19/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_019.txt
+  [+] Running llama-bench...
+  [OK] load=14782mW dur=39.20s E_inf=572.12J
+[20/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_020.txt
+  [+] Running llama-bench...
+  [OK] load=14258mW dur=136.62s E_inf=1922.68J
+[21/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_021.txt
+  [+] Running llama-bench...
+  [OK] load=25307mW dur=21.44s E_inf=538.51J
+[22/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_022.txt
+  [+] Running llama-bench...
+  [OK] load=24680mW dur=73.09s E_inf=1790.44J
+[23/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_023.txt
+  [+] Running llama-bench...
+  [OK] load=30162mW dur=16.77s E_inf=502.73J
+[24/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r2_024.txt
+  [+] Running llama-bench...
+  [OK] load=30474mW dur=53.74s E_inf=1627.69J
+
+============================================================
+PHASE 2: Sweep run 3/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Starting powermetrics -> energy_20260528-201705_r3_warmup.txt
+  [+] Running llama-bench...
+  [WARMUP] load=23087mW dur=6.96s (discarded)
+[1/24] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_001.txt
+  [+] Running llama-bench...
+  [OK] load=14565mW dur=24.79s E_inf=356.41J
+[2/24] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_002.txt
+  [+] Running llama-bench...
+  [OK] load=13808mW dur=91.17s E_inf=1241.96J
+[3/24] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_003.txt
+  [+] Running llama-bench...
+  [OK] load=22034mW dur=16.32s E_inf=356.60J
+[4/24] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_004.txt
+  [+] Running llama-bench...
+  [OK] load=23330mW dur=51.74s E_inf=1197.61J
+[5/24] r3 Llama-3.2-1B-Instruct Q8_0 t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_005.txt
+  [+] Running llama-bench...
+  [OK] load=23836mW dur=14.57s E_inf=344.70J
+[6/24] r3 Llama-3.2-1B-Instruct Q8_0 t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_006.txt
+  [+] Running llama-bench...
+  [OK] load=25976mW dur=41.02s E_inf=1057.87J
+[7/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_007.txt
+  [+] Running llama-bench...
+  [OK] load=14590mW dur=30.97s E_inf=446.07J
+[8/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_008.txt
+  [+] Running llama-bench...
+  [OK] load=13850mW dur=112.42s E_inf=1536.30J
+[9/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_009.txt
+  [+] Running llama-bench...
+  [OK] load=25755mW dur=16.82s E_inf=430.15J
+[10/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_010.txt
+  [+] Running llama-bench...
+  [OK] load=25156mW dur=59.25s E_inf=1479.57J
+[11/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_011.txt
+  [+] Running llama-bench...
+  [OK] load=29997mW dur=13.30s E_inf=396.45J
+[12/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_012.txt
+  [+] Running llama-bench...
+  [OK] load=28775mW dur=44.90s E_inf=1283.60J
+[13/24] r3 Llama-3.2-3B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_013.txt
+  [+] Running llama-bench...
+  [OK] load=15412mW dur=79.46s E_inf=1209.87J
+[14/24] r3 Llama-3.2-3B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_014.txt
+  [+] Running llama-bench...
+  [OK] load=14675mW dur=280.34s E_inf=4062.05J
+[15/24] r3 Llama-3.2-3B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_015.txt
+  [+] Running llama-bench...
+  [OK] load=25625mW dur=43.53s E_inf=1107.34J
+[16/24] r3 Llama-3.2-3B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_016.txt
+  [+] Running llama-bench...
+  [OK] load=26325mW dur=146.39s E_inf=3826.58J
+[17/24] r3 Llama-3.2-3B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_017.txt
+  [+] Running llama-bench...
+  [OK] load=30568mW dur=33.58s E_inf=1020.12J
+[18/24] r3 Llama-3.2-3B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_018.txt
+  [+] Running llama-bench...
+  [OK] load=32356mW dur=106.64s E_inf=3430.78J
+[19/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_019.txt
+  [+] Running llama-bench...
+  [OK] load=14156mW dur=39.85s E_inf=556.80J
+[20/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_020.txt
+  [+] Running llama-bench...
+  [OK] load=13991mW dur=138.39s E_inf=1910.68J
+[21/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_021.txt
+  [+] Running llama-bench...
+  [OK] load=25305mW dur=21.79s E_inf=547.23J
+[22/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_022.txt
+  [+] Running llama-bench...
+  [OK] load=24864mW dur=73.22s E_inf=1807.04J
+[23/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=6 p=512 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_023.txt
+  [+] Running llama-bench...
+  [OK] load=27381mW dur=17.19s E_inf=467.36J
+[24/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=6 p=2048 g=128
+  [+] Starting powermetrics -> energy_20260528-201705_r3_024.txt
+  [+] Running llama-bench...
+  [OK] load=28544mW dur=54.84s E_inf=1555.11J
+
+============================================================
+PHASE 3: Final idle (drift check)
+============================================================
+  [+] Starting powermetrics for idle -> idle_final_20260528-201705.txt
+  [+] Powermetrics warmup (5.0s)...
+  [+] Idle window (60.0s)...
+  Final idle: 143mW (drift -22.63%)
+
+============================================================
+SUMMARY: OK=72 ERR=0 warmup=3
+Idle baseline: 185mW
+Results: /Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/data/raw/mac_results_20260528-201705.jsonl
+Meta:    /Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/data/raw/mac_meta_20260528-201705.json
+============================================================

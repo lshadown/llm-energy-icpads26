@@ -1,0 +1,90 @@
+{
+  "ts_tag": "20261005-162547",
+  "config_path": "configs/mac_ablate.json",
+  "sweep_config": {
+    "_comment": "Ablation: Llama-3.2-1B Q4_K_M and Q8_0, repack on/off via LLAMA_BENCH_NO_REPACK",
+    "_version": "0.3.0",
+    "models_dir": "models",
+    "warmup": {
+      "_comment": "Discarded from analysis - first run after fresh start has cold cache, JIT, scheduler ramp-up effects",
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 512,
+      "n_gen": 64,
+      "reps": 2
+    },
+    "models": [
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    "threads": [
+      2,
+      4,
+      6
+    ],
+    "n_prompt_list": [
+      512,
+      2048
+    ],
+    "n_gen_list": [
+      128
+    ],
+    "reps": 5,
+    "_estimated_runtime": "Per single run: 1 warmup (~10s) + 24 configs (~10 min) = ~10-11 min. For --runs 3: ~33 min + 2 idle baselines (60s each).",
+    "_methodology_notes": [
+      "Global idle baseline (60s) measured at start - eliminates per-config idle noise",
+      "Warmup config discarded from analysis (cold cache mitigation)",
+      "Run prep_mac.sh prep BEFORE this sweep, restore AFTER",
+      "Use --runs 3 for between-run variance estimation (recommended)",
+      "Use --final-idle for drift detection across long sweeps"
+    ]
+  },
+  "args": {
+    "config": "configs/mac_ablate.json",
+    "llama_bench": "llama.cpp/build-ablate/bin/llama-bench",
+    "output_dir": "/Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/data/raw",
+    "dry_run": false,
+    "limit": null,
+    "runs": 3,
+    "idle_duration_s": 60.0,
+    "final_idle": true
+  },
+  "idle_initial": {
+    "timestamp_iso": "2026-10-05T14:26:52.327379+00:00",
+    "window_start": 1791210352.2874591,
+    "window_end": 1791210412.289661,
+    "duration_s": 60.002201795578,
+    "samples_in_window": 116,
+    "samples_total_parsed": 125,
+    "cpu_mw_mean": 606.3103448275862,
+    "cpu_mw_min": 301,
+    "cpu_mw_max": 2196,
+    "cpu_mw_p50": 383,
+    "combined_mw_mean": 606.4913793103449
+  },
+  "idle_final": {
+    "timestamp_iso": "2026-10-05T14:55:35.014533+00:00",
+    "window_start": 1791212074.963496,
+    "window_end": 1791212134.968809,
+    "duration_s": 60.0053129196167,
+    "samples_in_window": 117,
+    "samples_total_parsed": 125,
+    "cpu_mw_mean": 375.3333333333333,
+    "cpu_mw_min": 95,
+    "cpu_mw_max": 1943,
+    "cpu_mw_p50": 176,
+    "combined_mw_mean": 378.991452991453
+  },
+  "platform": "mac",
+  "idle_drift_pct": -38.09550891960037
+}

@@ -1,0 +1,35 @@
+Shelly connected: shellyplugsg3-d885ac166508 (fw ?, model S3PL-00112EU)
+Sweep plan:
+  Configurations: 1
+  Runs: 1
+  Total: 1 (+ 1 warmups)
+  Warmup: NONE
+  Backend: shelly
+  Idle baseline: 30.0s
+
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-150141.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-150141.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (30.0s)...
+  Mean power: 4.42 W
+  Median:     4.40 W
+  Std:        0.08 W
+  Samples:    28
+  Energy:     128.34 J (29.01s)
+
+============================================================
+PHASE 2: Sweep run 1/1
+============================================================
+[1/1] r1 TinyLlama-1.1B Q4_K_M t=4 p=128 g=32
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.07W dur=40.49s E_total=287.45J E_inf=107.31J
+
+============================================================
+SUMMARY: OK=1 ERR=0 warmup=0
+Idle baseline: 4.42W
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-150141.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-150141.json
+============================================================

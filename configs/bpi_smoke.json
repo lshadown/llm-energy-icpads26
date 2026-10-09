@@ -1,0 +1,23 @@
+{
+    "_comment": "BPI-F3 K1 smoke test - 1 config, ~2-3 min runtime",
+    "_version": "0.1.0",
+    
+    "models_dir": "models",
+    
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      }
+    ],
+    
+    "threads": [4],
+    
+    "n_prompt_list": [128],
+    "n_gen_list": [32],
+    
+    "reps": 2,
+    
+    "_estimated_runtime": "1 config x ~2min + 60s idle baseline = ~3 min total"
+  }

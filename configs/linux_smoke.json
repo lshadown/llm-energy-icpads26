@@ -1,0 +1,23 @@
+{
+    "_comment": "Minimal smoke test - 1 model, 1 thread count, 1 prompt. Verify pipeline before full sweep.",
+    "_version": "0.1.0",
+    
+    "models_dir": "models",
+    
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      }
+    ],
+    
+    "threads": [4],
+    
+    "n_prompt_list": [512],
+    "n_gen_list": [128],
+    
+    "reps": 3,
+    
+    "_estimated_runtime": "1 config x ~30s + 60s idle = ~90s total"
+  }

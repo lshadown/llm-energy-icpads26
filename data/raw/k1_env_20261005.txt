@@ -1,0 +1,43 @@
+## system
+Linux 6.6.63 riscv64
+PRETTY_NAME="Bianbu 3.0.1"
+NAME="Bianbu"
+isa		: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime
+model name	: Spacemit(R) X60
+8
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       812Mi        14Gi        15Mi       471Mi        14Gi
+## build
+63248fc3e33e6f3b579dce6a743fd6ce8939af9c
+set(CMAKE_C_COMPILER_VERSION "14.2.0")
+set(CMAKE_CXX_COMPILER_VERSION "14.2.0")
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
+CMAKE_CXX_FLAGS:STRING=
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc
+CMAKE_C_FLAGS:STRING=
+CMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+GGML_BLAS:BOOL=OFF
+GGML_CPU_REPACK:BOOL=ON
+GGML_LLAMAFILE:BOOL=ON
+GGML_NATIVE:BOOL=ON
+GGML_OPENMP:BOOL=OFF
+GGML_RVV:BOOL=ON
+GGML_RV_ZFH:BOOL=ON
+GGML_RV_ZICBOP:BOOL=ON
+GGML_RV_ZIHINTPAUSE:BOOL=ON
+GGML_RV_ZVFBFWMA:BOOL=OFF
+GGML_RV_ZVFH:BOOL=ON
+## load log Q4_K_M
+      1 done_getting_tensors: tensor 'token_embd.weight' (q6_K) (and 66 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+      1 load_tensors:   CPU_Mapped model buffer size =   762.81 MiB
+      1 load_tensors:   CPU_REPACK model buffer size =   445.50 MiB
+     96 repack with q4_K_16x1
+## perf: brak
+## load log Q8_0
+      1 done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 49 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+      1 load_tensors:   CPU_Mapped model buffer size =  1252.41 MiB
+      1 load_tensors:   CPU_REPACK model buffer size =  1252.16 MiB
+    113 repack with q8_0_16x1
+## perf: brak

@@ -1,0 +1,47 @@
+Shelly connected: shellyplugsg3-d885ac166508 (fw ?, model S3PL-00112EU)
+Sweep plan:
+  Configurations: 4
+  Runs: 1
+  Total: 4 (+ 1 warmups)
+  Warmup: tinyllama-q4.gguf
+  Backend: shelly
+  Idle baseline: 30.0s
+
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-150617.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-150617.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (30.0s)...
+  Mean power: 4.43 W
+  Median:     4.40 W
+  Std:        0.05 W
+  Samples:    28
+  Energy:     128.17 J (28.92s)
+
+============================================================
+PHASE 2: Sweep run 1/1
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.23W dur=41.68s (discarded)
+[1/4] r1 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.57W dur=200.62s E_total=1518.74J E_inf=629.59J
+[2/4] r1 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.28W dur=118.38s E_total=1219.52J E_inf=692.49J
+[3/4] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.63W dur=222.11s E_total=1694.00J E_inf=710.34J
+[4/4] r1 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.25W dur=130.53s E_total=1340.15J E_inf=758.86J
+
+============================================================
+SUMMARY: OK=4 ERR=0 warmup=1
+Idle baseline: 4.43W
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-150617.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-150617.json
+============================================================

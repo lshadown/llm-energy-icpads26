@@ -1,0 +1,271 @@
+Shelly connected: shellyplugsg3-d885ac166508 (fw ?, model S3PL-00112EU)
+Sweep plan:
+  Configurations: 24
+  Runs: 3
+  Total: 72 (+ 3 warmups)
+  Warmup: tinyllama-q4.gguf
+  Backend: shelly
+  Idle baseline: 60.0s
+
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-210203.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-210203.json
+
+============================================================
+PHASE 1: Initial idle baseline
+============================================================
+  [+] Measuring idle baseline (60.0s)...
+  Mean power: 4.48 W
+  Median:     4.50 W
+  Std:        0.08 W
+  Samples:    56
+  Energy:     263.86 J (59.01s)
+
+============================================================
+PHASE 2: Sweep run 1/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.18W dur=41.61s (discarded)
+[1/24] r1 TinyLlama-1.1B Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.10W dur=401.36s E_total=2448.33J E_inf=653.05J
+[2/24] r1 TinyLlama-1.1B Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=5.93W dur=1777.96s E_total=10544.96J E_inf=2588.75J
+[3/24] r1 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.62W dur=201.39s E_total=1535.29J E_inf=633.47J
+[4/24] r1 TinyLlama-1.1B Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.23W dur=892.49s E_total=6451.15J E_inf=2457.66J
+[5/24] r1 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.38W dur=118.15s E_total=1228.32J E_inf=697.49J
+[6/24] r1 TinyLlama-1.1B Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.06W dur=491.40s E_total=4945.96J E_inf=2746.07J
+[7/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.15W dur=437.86s E_total=2690.51J E_inf=732.99J
+[8/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.07W dur=1356.56s E_total=8235.07J E_inf=2164.38J
+[9/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.53W dur=221.60s E_total=1670.63J E_inf=678.09J
+[10/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.55W dur=716.13s E_total=5410.21J E_inf=2205.42J
+[11/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.30W dur=130.24s E_total=1343.52J E_inf=758.96J
+[12/24] r1 Llama-3.2-1B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.59W dur=415.53s E_total=4401.34J E_inf=2541.03J
+[13/24] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.38W dur=631.22s E_total=4023.26J E_inf=1200.49J
+[14/24] r1 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[15/24] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.88W dur=352.13s E_total=2776.05J E_inf=1199.23J
+[16/24] r1 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=8.10W dur=1059.09s E_total=8584.11J E_inf=3842.92J
+[17/24] r1 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.27W dur=230.22s E_total=2367.57J E_inf=1334.30J
+[18/24] r1 Llama-3.2-1B-Instruct Q8_0 t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=11.19W dur=633.44s E_total=7092.45J E_inf=4254.70J
+[19/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.19W dur=521.91s E_total=3229.12J E_inf=895.19J
+[20/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[21/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.66W dur=283.40s E_total=2172.45J E_inf=903.57J
+[22/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.47W dur=1060.49s E_total=7923.62J E_inf=3177.43J
+[23/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.57W dur=169.06s E_total=1789.01J E_inf=1029.61J
+[24/24] r1 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.52W dur=588.80s E_total=6195.24J E_inf=3557.72J
+
+============================================================
+PHASE 2: Sweep run 2/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.61W dur=41.59s (discarded)
+[1/24] r2 TinyLlama-1.1B Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.15W dur=384.05s E_total=2361.32J E_inf=643.60J
+[2/24] r2 TinyLlama-1.1B Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=5.94W dur=1701.33s E_total=10099.03J E_inf=2485.57J
+[3/24] r2 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.63W dur=202.45s E_total=1544.99J E_inf=638.28J
+[4/24] r2 TinyLlama-1.1B Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.24W dur=897.63s E_total=6493.59J E_inf=2477.81J
+[5/24] r2 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.39W dur=120.22s E_total=1250.64J E_inf=710.58J
+[6/24] r2 TinyLlama-1.1B Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.07W dur=492.82s E_total=4965.87J E_inf=2759.16J
+[7/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.14W dur=439.81s E_total=2699.77J E_inf=733.50J
+[8/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.08W dur=1374.39s E_total=8353.47J E_inf=2203.34J
+[9/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.57W dur=221.15s E_total=1675.29J E_inf=684.81J
+[10/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.56W dur=720.01s E_total=5443.45J E_inf=2221.52J
+[11/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.27W dur=131.26s E_total=1349.54J E_inf=760.33J
+[12/24] r2 Llama-3.2-1B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.56W dur=418.57s E_total=4422.21J E_inf=2546.36J
+[13/24] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.35W dur=663.65s E_total=4214.79J E_inf=1246.58J
+[14/24] r2 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[15/24] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.88W dur=350.04s E_total=2761.08J E_inf=1193.47J
+[16/24] r2 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=8.07W dur=1058.41s E_total=8540.23J E_inf=3803.30J
+[17/24] r2 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.42W dur=220.69s E_total=2301.86J E_inf=1311.71J
+[18/24] r2 Llama-3.2-1B-Instruct Q8_0 t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=11.18W dur=628.64s E_total=7035.68J E_inf=4217.07J
+[19/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.16W dur=555.75s E_total=3422.57J E_inf=935.77J
+[20/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[21/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.75W dur=275.99s E_total=2140.55J E_inf=904.51J
+[22/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.44W dur=1057.04s E_total=7861.60J E_inf=3131.41J
+[23/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.50W dur=168.87s E_total=1777.43J E_inf=1018.19J
+[24/24] r2 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.52W dur=586.31s E_total=6169.88J E_inf=3544.57J
+
+============================================================
+PHASE 2: Sweep run 3/3
+============================================================
+[warmup] TinyLlama-1.1B Q4_K_M t=4
+  [+] Running llama-bench under ShellyBackend...
+  [WARMUP] load=7.62W dur=41.46s (discarded)
+[1/24] r3 TinyLlama-1.1B Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.17W dur=377.89s E_total=2328.95J E_inf=638.70J
+[2/24] r3 TinyLlama-1.1B Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[3/24] r3 TinyLlama-1.1B Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.53W dur=203.42s E_total=1532.89J E_inf=621.92J
+[4/24] r3 TinyLlama-1.1B Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.27W dur=860.86s E_total=6258.89J E_inf=2406.91J
+[5/24] r3 TinyLlama-1.1B Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.38W dur=119.10s E_total=1238.36J E_inf=703.19J
+[6/24] r3 TinyLlama-1.1B Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.05W dur=494.10s E_total=4969.30J E_inf=2757.05J
+[7/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.16W dur=435.85s E_total=2682.19J E_inf=733.66J
+[8/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.07W dur=1464.72s E_total=8896.55J E_inf=2341.74J
+[9/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.60W dur=220.34s E_total=1675.50J E_inf=688.56J
+[10/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.55W dur=732.72s E_total=5530.29J E_inf=2251.25J
+[11/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.26W dur=133.30s E_total=1369.77J E_inf=771.15J
+[12/24] r3 Llama-3.2-1B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.60W dur=417.70s E_total=4430.10J E_inf=2559.70J
+[13/24] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.40W dur=636.68s E_total=4074.66J E_inf=1227.32J
+[14/24] r3 Llama-3.2-1B-Instruct Q8_0 t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[15/24] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.90W dur=350.04s E_total=2764.94J E_inf=1197.28J
+[16/24] r3 Llama-3.2-1B-Instruct Q8_0 t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=8.08W dur=1050.40s E_total=8492.06J E_inf=3790.01J
+[17/24] r3 Llama-3.2-1B-Instruct Q8_0 t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.38W dur=224.86s E_total=2338.63J E_inf=1328.31J
+[18/24] r3 Llama-3.2-1B-Instruct Q8_0 t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=11.26W dur=623.48s E_total=7027.54J E_inf=4232.23J
+[19/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=6.18W dur=563.12s E_total=3482.18J E_inf=962.45J
+[20/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=2 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [ERR] RuntimeError: llama-bench timeout after 1800s
+[21/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.66W dur=280.80s E_total=2150.39J E_inf=893.12J
+[22/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=4 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=7.40W dur=1052.97s E_total=7789.63J E_inf=3077.58J
+[23/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=512 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.48W dur=170.19s E_total=1786.54J E_inf=1021.85J
+[24/24] r3 Qwen2.5-1.5B-Instruct Q4_K_M t=8 p=2048 g=128
+  [+] Running llama-bench under ShellyBackend...
+  [OK] load=10.50W dur=586.74s E_total=6161.36J E_inf=3533.26J
+
+============================================================
+PHASE 3: Final idle (drift check)
+============================================================
+  [+] Measuring idle baseline (60.0s)...
+  Final power: 4.55W (drift +1.70%)
+
+============================================================
+SUMMARY: OK=65 ERR=7 warmup=3
+Idle baseline: 4.48W
+Results: /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_results_20260606-210203.jsonl
+Meta:    /home/mateusz/Documents/llm-energy-icpads26/data/raw/bpi_meta_20260606-210203.json
+============================================================

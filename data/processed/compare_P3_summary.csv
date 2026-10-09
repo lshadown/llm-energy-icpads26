@@ -1,0 +1,4 @@
+platform,n_configs,mean_delta,std_delta,min_delta,max_delta
+BPI-F3 K1,6,-41.43,0.88,-42.31,-39.81
+Mac M2 Pro,6,21.39,6.7,11.93,32.15
+Xeon Gold,8,-27.99,3.46,-32.4,-21.71

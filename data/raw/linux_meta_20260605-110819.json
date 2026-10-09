@@ -1,0 +1,65 @@
+{
+  "ts_tag": "20260605-110819",
+  "config_path": "configs/linux_smoke.json",
+  "sweep_config": {
+    "_comment": "Minimal smoke test - 1 model, 1 thread count, 1 prompt. Verify pipeline before full sweep.",
+    "_version": "0.1.0",
+    "models_dir": "models",
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      }
+    ],
+    "threads": [
+      4
+    ],
+    "n_prompt_list": [
+      512
+    ],
+    "n_gen_list": [
+      128
+    ],
+    "reps": 3,
+    "_estimated_runtime": "1 config x ~30s + 60s idle = ~90s total"
+  },
+  "args": {
+    "config": "configs/linux_smoke.json",
+    "llama_bench": "/home/science/mgruzewski/research/llm-energy-icpads26/llama.cpp/build/bin/llama-bench",
+    "output_dir": "/home/science/mgruzewski/research/llm-energy-icpads26/data/raw",
+    "socket_cores": "0-30:2",
+    "target_socket": 0,
+    "dry_run": false,
+    "limit": null,
+    "runs": 1,
+    "idle_duration_s": 60.0,
+    "final_idle": false
+  },
+  "idle_initial": {
+    "timestamp_iso": "2026-06-05T09:09:19.431922+00:00",
+    "target_socket": 0,
+    "duration_s": 60.006260415,
+    "energy_pkg_J": 4205.15,
+    "energy_ram_J": 266.24,
+    "energy_total_J": 4471.389999999999,
+    "power_pkg_W": 70.07852132289887,
+    "power_ram_W": 4.43687038916771,
+    "power_total_W": 74.51539171206657,
+    "all_sockets": {
+      "0": {
+        "energy_pkg_J": 4205.15,
+        "energy_ram_J": 266.24
+      },
+      "1": {
+        "energy_pkg_J": 4557.75,
+        "energy_ram_J": 253.25
+      }
+    },
+    "raw_output": "\n\n Performance counter stats for 'system wide':\n\nS0        1           4\u202f205,15 Joules power/energy-pkg/                                           \nS0        1             266,24 Joules power/energy-ram/                                           \nS1        1           4\u202f557,75 Joules power/energy-pkg/                                           \nS1        1             253,25 Joules power/energy-ram/                                           \n\n      60,006260415 seconds time elapsed\n\n"
+  },
+  "idle_final": null,
+  "platform": "linux_serdelek",
+  "socket_cores": "0-30:2",
+  "target_socket": 0
+}

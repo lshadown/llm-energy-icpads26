@@ -1,0 +1,125 @@
+{
+  "ts_tag": "20260605-113458",
+  "config_path": "configs/linux_sweep.json",
+  "sweep_config": {
+    "_comment": "serdelek (Xeon Gold 6326) sweep config. Single-socket pinning via taskset to socket 0 physical cores (no HT).",
+    "_version": "0.1.0",
+    "models_dir": "models",
+    "warmup": {
+      "_comment": "Discarded - first run after fresh start has cold cache",
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 512,
+      "n_gen": 64,
+      "reps": 2
+    },
+    "models": [
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Llama-3.2-3B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    "_thread_rationale": "t=2,4 for Mac comparison. t=8,16 for Xeon scaling (16 physical P-cores per socket).",
+    "threads": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "n_prompt_list": [
+      512,
+      2048
+    ],
+    "n_gen_list": [
+      128
+    ],
+    "reps": 5,
+    "_estimated_runtime": "Per single run: 1 warmup (~10s) + 32 configs x ~30-90s avg = ~25-45 min. For --runs 3: ~75-135 min + 2 idle baselines.",
+    "_methodology_notes": [
+      "Default --socket-cores '0-30:2' = socket 0 physical cores only (cpu 0,2,4,...,30), no HT",
+      "DRAM energy reported separately (Xeon Gold supports per-socket DRAM RAPL)",
+      "Idle baseline measured once at start via 'perf stat -- sleep 60'",
+      "Use --runs 3 for between-run variance estimation",
+      "Use --final-idle for drift detection across long sweeps",
+      "Quiet system recommended: no other users active during sweep"
+    ]
+  },
+  "args": {
+    "config": "configs/linux_sweep.json",
+    "llama_bench": "/home/science/mgruzewski/research/llm-energy-icpads26/llama.cpp/build/bin/llama-bench",
+    "output_dir": "/home/science/mgruzewski/research/llm-energy-icpads26/data/raw",
+    "socket_cores": "0-30:2",
+    "target_socket": 0,
+    "dry_run": false,
+    "limit": null,
+    "runs": 3,
+    "idle_duration_s": 60.0,
+    "final_idle": true
+  },
+  "idle_initial": {
+    "timestamp_iso": "2026-06-05T09:35:58.836446+00:00",
+    "target_socket": 0,
+    "duration_s": 60.004283143,
+    "energy_pkg_J": 4297.92,
+    "energy_ram_J": 270.26,
+    "energy_total_J": 4568.18,
+    "power_pkg_W": 71.62688686334866,
+    "power_ram_W": 4.5040118112223135,
+    "power_total_W": 76.13089867457097,
+    "all_sockets": {
+      "0": {
+        "energy_pkg_J": 4297.92,
+        "energy_ram_J": 270.26
+      },
+      "1": {
+        "energy_pkg_J": 4561.56,
+        "energy_ram_J": 256.4
+      }
+    },
+    "raw_output": "\n\n Performance counter stats for 'system wide':\n\nS0        1           4\u202f297,92 Joules power/energy-pkg/                                           \nS0        1             270,26 Joules power/energy-ram/                                           \nS1        1           4\u202f561,56 Joules power/energy-pkg/                                           \nS1        1             256,40 Joules power/energy-ram/                                           \n\n      60,004283143 seconds time elapsed\n\n"
+  },
+  "idle_final": {
+    "timestamp_iso": "2026-06-05T12:03:48.336384+00:00",
+    "target_socket": 0,
+    "duration_s": 60.006355951,
+    "energy_pkg_J": 4211.07,
+    "energy_ram_J": 268.72,
+    "energy_total_J": 4479.79,
+    "power_pkg_W": 70.17706596678984,
+    "power_ram_W": 4.478192280488278,
+    "power_total_W": 74.65525824727813,
+    "all_sockets": {
+      "0": {
+        "energy_pkg_J": 4211.07,
+        "energy_ram_J": 268.72
+      },
+      "1": {
+        "energy_pkg_J": 4552.74,
+        "energy_ram_J": 252.69
+      }
+    },
+    "raw_output": "\n\n Performance counter stats for 'system wide':\n\nS0        1           4\u202f211,07 Joules power/energy-pkg/                                           \nS0        1             268,72 Joules power/energy-ram/                                           \nS1        1           4\u202f552,74 Joules power/energy-pkg/                                           \nS1        1             252,69 Joules power/energy-ram/                                           \n\n      60,006355951 seconds time elapsed\n\n"
+  },
+  "platform": "linux_serdelek",
+  "socket_cores": "0-30:2",
+  "target_socket": 0,
+  "idle_drift_pkg_pct": -2.024129429671876
+}

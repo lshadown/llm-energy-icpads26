@@ -1,0 +1,100 @@
+{
+  "ts_tag": "20260528-201705",
+  "config_path": "configs/mac_sweep.json",
+  "sweep_config": {
+    "_comment": "Mac sweep v3 - with warmup config for cold-cache mitigation. Run with: --runs 2 or --runs 3 for variance estimation.",
+    "_version": "0.3.0",
+    "models_dir": "models",
+    "warmup": {
+      "_comment": "Discarded from analysis - first run after fresh start has cold cache, JIT, scheduler ramp-up effects",
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 512,
+      "n_gen": 64,
+      "reps": 2
+    },
+    "models": [
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Llama-3.2-3B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    "threads": [
+      2,
+      4,
+      6
+    ],
+    "n_prompt_list": [
+      512,
+      2048
+    ],
+    "n_gen_list": [
+      128
+    ],
+    "reps": 5,
+    "_estimated_runtime": "Per single run: 1 warmup (~10s) + 24 configs (~10 min) = ~10-11 min. For --runs 3: ~33 min + 2 idle baselines (60s each).",
+    "_methodology_notes": [
+      "Global idle baseline (60s) measured at start - eliminates per-config idle noise",
+      "Warmup config discarded from analysis (cold cache mitigation)",
+      "Run prep_mac.sh prep BEFORE this sweep, restore AFTER",
+      "Use --runs 3 for between-run variance estimation (recommended)",
+      "Use --final-idle for drift detection across long sweeps"
+    ]
+  },
+  "args": {
+    "config": "configs/mac_sweep.json",
+    "llama_bench": "/Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/llama.cpp/build/bin/llama-bench",
+    "output_dir": "/Users/mateuszgruzewski/Projects/research/llm-energy-icpads26/data/raw",
+    "dry_run": false,
+    "limit": null,
+    "runs": 3,
+    "idle_duration_s": 60.0,
+    "final_idle": true
+  },
+  "idle_initial": {
+    "timestamp_iso": "2026-05-28T18:18:10.150538+00:00",
+    "window_start": 1779992230.067263,
+    "window_end": 1779992290.0725482,
+    "duration_s": 60.00528526306152,
+    "samples_in_window": 115,
+    "samples_total_parsed": 125,
+    "cpu_mw_mean": 185.1391304347826,
+    "cpu_mw_min": 8,
+    "cpu_mw_max": 1629,
+    "cpu_mw_p50": 29,
+    "combined_mw_mean": 197.82608695652175
+  },
+  "idle_final": {
+    "timestamp_iso": "2026-05-28T19:40:05.660526+00:00",
+    "window_start": 1779997145.570867,
+    "window_end": 1779997205.586134,
+    "duration_s": 60.01526689529419,
+    "samples_in_window": 115,
+    "samples_total_parsed": 124,
+    "cpu_mw_mean": 143.23478260869564,
+    "cpu_mw_min": 8,
+    "cpu_mw_max": 1361,
+    "cpu_mw_p50": 25,
+    "combined_mw_mean": 146.69565217391303
+  },
+  "platform": "mac",
+  "idle_drift_pct": -22.633976797707955
+}

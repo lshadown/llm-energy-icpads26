@@ -1,0 +1,23 @@
+{
+    "_comment": "MINIMAL smoke-test config. One model, one thread, one prompt size. Run this FIRST to verify end-to-end works.",
+    "_version": "0.1.0-smoke-only",
+    
+    "models_dir": "models",
+    
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      }
+    ],
+    
+    "threads": [4],
+    
+    "n_prompt_list": [512],
+    "n_gen_list": [128],
+    
+    "reps": 3,
+    
+    "_estimated_runtime": "1 configuration, ~30 seconds"
+  }

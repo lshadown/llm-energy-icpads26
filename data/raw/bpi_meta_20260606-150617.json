@@ -1,0 +1,266 @@
+{
+  "ts_tag": "20260606-150617",
+  "config_path": "configs/bpi_sweep.json",
+  "sweep_config": {
+    "_comment": "BPI-F3 K1 reduced sweep - tailored to K1 perf (~6 t/s decode for 1B Q4)",
+    "_rationale": "Full Mac/Linux matrix would take 24+ hours on K1. Reduced: focus on P3 (Q4 vs Q8) plus thread scaling 4/8.",
+    "_version": "0.1.0",
+    "models_dir": "models",
+    "warmup": {
+      "_comment": "Discarded - cold cache effects",
+      "name": "TinyLlama-1.1B",
+      "quantization": "Q4_K_M",
+      "file": "tinyllama-q4.gguf",
+      "threads": 4,
+      "n_prompt": 256,
+      "n_gen": 32,
+      "reps": 1
+    },
+    "_model_rationale": "Skip 3B (too slow on K1, ~30min+ per config). Focus on 1B + TinyLlama + Qwen.",
+    "models": [
+      {
+        "name": "TinyLlama-1.1B",
+        "quantization": "Q4_K_M",
+        "file": "tinyllama-q4.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "Llama-3.2-1B-Instruct",
+        "quantization": "Q8_0",
+        "file": "Llama-3.2-1B-Instruct-Q8_0.gguf"
+      },
+      {
+        "name": "Qwen2.5-1.5B-Instruct",
+        "quantization": "Q4_K_M",
+        "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
+      }
+    ],
+    "_thread_rationale": "K1 has 8 cores total. Test 4, 8 (skip 2 to save time; skip 16 - no HT).",
+    "threads": [
+      4,
+      8
+    ],
+    "_prompt_rationale": "Single prompt size to halve total time. 512 is standard.",
+    "n_prompt_list": [
+      512
+    ],
+    "n_gen_list": [
+      128
+    ],
+    "reps": 3,
+    "_estimated_runtime_per_config": "1B Q4 t=4: ~3min, t=8: ~2min. 1B Q8: ~4-5min. Qwen: ~3-4min. Average: ~3.5 min",
+    "_estimated_runtime_total": "8 configs x ~3.5 min avg + 60s idle = ~30 min for 1 run. 3 runs = ~1.5h total.",
+    "_methodology_notes": [
+      "Backend: Shelly Plug S MTR Gen3 (AC wall-side, 1Hz polling)",
+      "No socket isolation (K1 is single chip)",
+      "Includes PSU/board overhead in baseline subtraction",
+      "RVV 1.0 + zvfh enabled (-march=rv64gcv_zfh_zvfh from cmake configure)",
+      "Same llama.cpp commit 63248fc3e as Mac and Linux"
+    ]
+  },
+  "args": {
+    "config": "configs/bpi_sweep.json",
+    "backend": "shelly",
+    "shelly_ip": "<private-ip>",
+    "shelly_port": 80,
+    "llama_bench": "/home/mateusz/Documents/llm-energy-icpads26/llama.cpp/build/bin/llama-bench",
+    "output_dir": "/home/mateusz/Documents/llm-energy-icpads26/data/raw",
+    "dry_run": false,
+    "limit": 4,
+    "runs": 1,
+    "idle_duration_s": 30.0,
+    "final_idle": false,
+    "mock_idle_W": 4.5,
+    "mock_load_W": 8.5
+  },
+  "idle_initial": {
+    "duration_s": 28.92420721054077,
+    "mean_power_W": 4.432142857142857,
+    "median_power_W": 4.4,
+    "min_power_W": 4.4,
+    "max_power_W": 4.5,
+    "stddev_power_W": 0.047559486560566924,
+    "n_samples": 28,
+    "energy_J": 128.17256046533583,
+    "samples": [
+      {
+        "t": 1780751177.9726324,
+        "p": 4.4,
+        "v": 248.5,
+        "i": 0.038
+      },
+      {
+        "t": 1780751179.1817138,
+        "p": 4.4,
+        "v": 248.5,
+        "i": 0.038
+      },
+      {
+        "t": 1780751180.2494316,
+        "p": 4.4,
+        "v": 248.5,
+        "i": 0.038
+      },
+      {
+        "t": 1780751181.3350148,
+        "p": 4.4,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751182.398881,
+        "p": 4.4,
+        "v": 248.1,
+        "i": 0.038
+      },
+      {
+        "t": 1780751183.430538,
+        "p": 4.4,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751184.4952486,
+        "p": 4.4,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751185.5612044,
+        "p": 4.4,
+        "v": 248.1,
+        "i": 0.038
+      },
+      {
+        "t": 1780751186.6273758,
+        "p": 4.4,
+        "v": 248.0,
+        "i": 0.038
+      },
+      {
+        "t": 1780751187.682161,
+        "p": 4.4,
+        "v": 248.1,
+        "i": 0.038
+      },
+      {
+        "t": 1780751188.758289,
+        "p": 4.4,
+        "v": 248.2,
+        "i": 0.038
+      },
+      {
+        "t": 1780751189.823037,
+        "p": 4.4,
+        "v": 248.1,
+        "i": 0.038
+      },
+      {
+        "t": 1780751190.8941417,
+        "p": 4.4,
+        "v": 248.0,
+        "i": 0.038
+      },
+      {
+        "t": 1780751191.9790244,
+        "p": 4.4,
+        "v": 248.1,
+        "i": 0.038
+      },
+      {
+        "t": 1780751193.049509,
+        "p": 4.4,
+        "v": 248.0,
+        "i": 0.038
+      },
+      {
+        "t": 1780751194.122398,
+        "p": 4.4,
+        "v": 248.0,
+        "i": 0.038
+      },
+      {
+        "t": 1780751195.185611,
+        "p": 4.5,
+        "v": 248.1,
+        "i": 0.038
+      },
+      {
+        "t": 1780751196.2519455,
+        "p": 4.4,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751197.3192122,
+        "p": 4.5,
+        "v": 248.4,
+        "i": 0.038
+      },
+      {
+        "t": 1780751198.4030979,
+        "p": 4.4,
+        "v": 248.4,
+        "i": 0.038
+      },
+      {
+        "t": 1780751199.4305706,
+        "p": 4.5,
+        "v": 248.4,
+        "i": 0.038
+      },
+      {
+        "t": 1780751200.4956217,
+        "p": 4.5,
+        "v": 248.5,
+        "i": 0.038
+      },
+      {
+        "t": 1780751201.564453,
+        "p": 4.5,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751202.631034,
+        "p": 4.4,
+        "v": 248.4,
+        "i": 0.038
+      },
+      {
+        "t": 1780751203.6841888,
+        "p": 4.5,
+        "v": 248.2,
+        "i": 0.038
+      },
+      {
+        "t": 1780751204.751422,
+        "p": 4.5,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751205.8207037,
+        "p": 4.5,
+        "v": 248.3,
+        "i": 0.038
+      },
+      {
+        "t": 1780751206.8968396,
+        "p": 4.5,
+        "v": 248.2,
+        "i": 0.038
+      }
+    ],
+    "timestamp_iso": "2026-06-06T13:06:47.661585+00:00",
+    "target_duration_s": 30.0,
+    "wall_duration_s": 30.000144720077515
+  },
+  "idle_final": null,
+  "platform": "bpi_f3_k1",
+  "backend": "shelly"
+}

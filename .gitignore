@@ -1,0 +1,64 @@
+# Models (large files + licensing)
+models/*
+!models/.gitkeep
+!models/MD5SUMS
+*.gguf
+*.bin
+*.safetensors
+
+# Data
+
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build artifacts
+build/
+*.o
+*.so
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+
+diagnostic-*.txt
+
+# Secrets
+.env
+*.key
+*_token*
+hf_token*
+
+# Paper LaTeX build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.pdf
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+
+# Local keys and tool state (never commit)
+id_ed25519*
+*.pem
+.claude/

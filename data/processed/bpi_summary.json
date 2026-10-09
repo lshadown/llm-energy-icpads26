@@ -1,0 +1,12 @@
+{
+  "platform": "BPI-F3 K1",
+  "idle_initial_W": 4.433333333333334,
+  "idle_final_W": 4.566666666666666,
+  "drift_pct": 3.0075187969924704,
+  "backend": "Shelly Plug S MTR Gen3 (AC wall, 1Hz polling)",
+  "build_commit": "63248fc3e",
+  "march_flag": "-march=rv64gcv_zfh_zvfh_zicbop_zihintpause",
+  "n_measurements": 24,
+  "n_runs": 3,
+  "n_configs": 8
+}
