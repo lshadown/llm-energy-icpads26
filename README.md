@@ -2,9 +2,15 @@
 
 Measurement toolkit and dataset for the paper
 
-> M. Grużewski, "The Quantization Energy Paradox: A Cross-ISA Empirical Study of LLM Inference on x86, ARM, and RISC-V," in Proc. IEEE ICPADS 2026 (to appear).
+> M. Gruzewski, "The Quantization Energy Paradox: A Cross-ISA Empirical Study of LLM Inference on x86, ARM, and RISC-V," 2026 IEEE 32nd International Conference on Parallel and Distributed Systems (ICPADS), Tokyo, Japan, 2026, pp. 1071-1078, doi: [10.1109/ICPADS70961.2026.00138](https://doi.org/10.1109/ICPADS70961.2026.00138).
 
 The study measures the energy of CPU-only LLM inference with llama.cpp on three machines and compares the Q4_K_M and Q8_0 formats of Llama-3.2-1B on each of them.
+
+## Main result
+
+For Llama-3.2-1B under a prefill-heavy workload, Q4_K_M relative to Q8_0 changes inference energy by +21% on Apple M2 Pro (ARM NEON), -28% on Xeon Gold 6326 (x86 AVX-512-VNNI) and -41% on Banana Pi BPI-F3 K1 (RISC-V RVV). Lower precision is not a reliable proxy for lower energy.
+
+![Q4_K_M vs Q8_0 energy across platforms](paper/figures/compare_P3_headline.png)
 
 ## Platforms
 
@@ -89,6 +95,22 @@ Two values come from other sources. The `perf` profile shares on the Xeon are li
 
 The four `analyze_*` notebooks rebuild `data/processed/` from `data/raw/`, and `compare_3platforms.ipynb` combines the three platforms. Run them from the `notebooks/` directory, the `analyze_*` notebooks first.
 
+## Citation
+
+If you use the toolkit or the dataset, please cite the paper. GitHub also offers the citation under "Cite this repository", from `CITATION.cff`.
+
+```bibtex
+@inproceedings{gruzewski2026quantization,
+  author    = {Gruzewski, Mateusz},
+  title     = {The Quantization Energy Paradox: A Cross-{ISA} Empirical Study of {LLM} Inference on x86, {ARM}, and {RISC-V}},
+  booktitle = {2026 IEEE 32nd International Conference on Parallel and Distributed Systems (ICPADS)},
+  address   = {Tokyo, Japan},
+  year      = {2026},
+  pages     = {1071--1078},
+  doi       = {10.1109/ICPADS70961.2026.00138}
+}
+```
+
 ## License
 
 MIT, see `LICENSE`.
@@ -96,4 +118,6 @@ MIT, see `LICENSE`.
 ## Author
 
 Mateusz Grużewski, West Pomeranian University of Technology in Szczecin
-ORCID: 0000-0002-9419-2749
+
+- ORCID: [0000-0002-9419-2749](https://orcid.org/0000-0002-9419-2749)
+- More on the study: https://gruzewski.dev/research

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this toolkit or dataset, please cite the paper given under preferred-citation."
+title: "llm-energy-icpads26: measurement toolkit and dataset for The Quantization Energy Paradox"
+type: software
+authors:
+  - family-names: Gruzewski
+    given-names: Mateusz
+    orcid: "https://orcid.org/0000-0002-9419-2749"
+    affiliation: "West Pomeranian University of Technology in Szczecin"
+repository-code: "https://github.com/lshadown/llm-energy-icpads26"
+url: "https://gruzewski.dev/research"
+license: MIT
+keywords:
+  - LLM inference
+  - energy efficiency
+  - quantization
+  - RISC-V
+  - ARM
+  - x86
+  - llama.cpp
+preferred-citation:
+  type: conference-paper
+  authors:
+    - family-names: Gruzewski
+      given-names: Mateusz
+      orcid: "https://orcid.org/0000-0002-9419-2749"
+  title: "The Quantization Energy Paradox: A Cross-ISA Empirical Study of LLM Inference on x86, ARM, and RISC-V"
+  collection-title: "2026 IEEE 32nd International Conference on Parallel and Distributed Systems (ICPADS)"
+  collection-type: proceedings
+  conference:
+    name: "IEEE International Conference on Parallel and Distributed Systems (ICPADS)"
+    city: Tokyo
+    country: JP
+    date-start: "2026-11-22"
+    date-end: "2026-11-26"
+  publisher:
+    name: IEEE
+  year: 2026
+  start: 1071
+  end: 1078
+  doi: "10.1109/ICPADS70961.2026.00138"
